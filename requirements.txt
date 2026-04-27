@@ -1,0 +1,16 @@
+# LAFED - Core dependencies
+# Tested on Python 3.10+
+
+# Numerical / data
+numpy>=1.24
+pandas>=2.0
+pyarrow>=14.0          # parquet engine
+
+# Machine learning
+scikit-learn>=1.3
+xgboost>=2.0
+joblib>=1.3
+
+# Hyperparameter optimization
+optuna>=3.4
+tqdm>=4.66

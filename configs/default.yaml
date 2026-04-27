@@ -1,0 +1,40 @@
+# LAFED default configuration
+# ----------------------------
+# This file documents the default values used by the training script.
+# It is NOT consumed automatically yet — it lives here as a reference
+# for what flags lafed.models.train accepts.
+
+paths:
+  train_features: data/train_complete_features.parquet
+  test_features:  data/test_complete_features.parquet
+  output_dir:     results/model_lafed
+
+optuna:
+  n_trials:        700
+  f1_target:       0.85
+  seed:            42
+
+cv:
+  n_splits:        5
+  shuffle:         true
+  seed:            42
+
+selection:
+  # Bounds for the joint optimization of selection thresholds
+  feat_min_auc_range:   [0.50, 0.58]
+  max_lang_pred_range:  [0.72, 0.90]
+
+xgboost:
+  use_gpu:         1     # 0 / 1
+  # Hyperparameters are tuned by Optuna; fields below are placeholders.
+  max_depth:       null
+  learning_rate:   null
+  n_estimators:    null
+  subsample:       null
+  colsample_bytree: null
+
+post_processing:
+  evaluate_isotonic_calibration: true
+  evaluate_label_shift:          true
+  evaluate_percentile_thresholds: true
+  evaluate_lolo:                 true

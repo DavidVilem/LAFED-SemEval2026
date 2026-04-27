@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lafed"
+version = "1.0.0"
+description = "Language-Agnostic Feature Engineering Detector for AI-generated code (SemEval-2026 Task 13)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Juan David Villate", email = "jdvillate@hotmail.com" },
+]
+keywords = ["semeval-2026", "ai-generated-code", "code-detection", "stylometry",
+            "xgboost", "feature-engineering", "cross-lingual"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "pyarrow>=14.0",
+    "scikit-learn>=1.3",
+    "xgboost>=2.0",
+    "joblib>=1.3",
+    "optuna>=3.4",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "ruff>=0.1",
+    "mypy>=1.6",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/DavidVilem/LAFED-SemEval2026"
+"Paper"    = "https://github.com/DavidVilem/LAFED-SemEval2026/blob/main/docs/LAFED_paper.pdf"
+"Issues"   = "https://github.com/DavidVilem/LAFED-SemEval2026/issues"
+
+[project.scripts]
+lafed-extract-features = "lafed.features.pipeline:main"
+lafed-train            = "lafed.models.train:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["lafed*"]
+exclude = ["tests*", "scripts*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

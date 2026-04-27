@@ -1,0 +1,76 @@
+# ============================================================
+# LAFED - .gitignore
+# ============================================================
+
+# --- Data & artifacts (NOT tracked) ---
+data/*.parquet
+data/*.csv
+data/*.json
+data/raw/
+data/processed/
+results/model_*/
+results/*.pkl
+results/*.joblib
+results/*.png
+results/*.svg
+*.log
+
+# But keep the data/ README and .gitkeep
+!data/README.md
+!data/.gitkeep
+!results/README.md
+!results/training_log.txt
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# --- Virtual envs ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- Jupyter ---
+.ipynb_checkpoints
+*.ipynb_checkpoints
+
+# --- IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# --- Testing / coverage ---
+.coverage
+.pytest_cache/
+htmlcov/
+.tox/
+
+# --- Optuna ---
+*.db
+optuna_*.db
+
+# --- Misc ---
+*.bak
+*.tmp

@@ -1,0 +1,239 @@
+PS C:\Users\jdvil\Documents\Python\NAACL\SEMEVAL_2026_Task_13\Task_A\Modelo_v3> python train_v101_enhanced.py --train_features train_complete_features.parquet --test_features test_sample_complete_features.parquet  --output_dir model_v101 --n_trials 700 --f1_target 0.85 --use_gpu 1
+========================================================================
+🚀 V101 - ENHANCED CROSS-LANGUAGE AI CODE DETECTION
+========================================================================
+  
+  📝 NUEVAS TÉCNICAS EN V101:
+     1. Skeletal Features Avanzadas (~60 features)
+        - Halstead metrics approximation
+        - Cognitive complexity
+        - Block patterns
+     2. Character N-grams (~30 features)
+        - Bigrams/trigrams informativos
+        - Whitespace patterns
+        - Character entropy
+     3. Micro-patterns (~25 features)
+        - Spacing around operators
+        - Brace style consistency
+        - Naming conventions
+
+  ❌ EXCLUIDO (No funcionó en V100):
+     DRO, Adversarial, Orthogonal, Mixup
+========================================================================
+
+📖 Loading data...
+
+  Train: 500,000 | Languages: ['C++', 'Java', 'Python']
+  Test:  1,000 | Languages: ['C', 'C#', 'C++', 'Go', 'Java', 'JavaScript', 'PHP', 'Python']
+  Unseen: ['C', 'C#', 'Go', 'JavaScript', 'PHP']
+  Train AI ratio: 52.30%, Test AI ratio: 22.30%
+
+========================================================================
+🧬 EXTRACTING V101 ENHANCED FEATURES
+========================================================================
+      Extracting V101 enhanced features...
+        Processed 50000/500000 samples
+        Processed 100000/500000 samples
+        Processed 150000/500000 samples
+        Processed 200000/500000 samples
+        Processed 250000/500000 samples
+        Processed 300000/500000 samples
+        Processed 350000/500000 samples
+        Processed 400000/500000 samples
+        Processed 450000/500000 samples
+        Processed 500000/500000 samples
+      Added 147 total features:
+        - Skeletal: 66
+        - Character n-grams: 65
+        - Micro-patterns: 16
+      Extracting V101 enhanced features...
+      Added 117 total features:
+        - Skeletal: 66
+        - Character n-grams: 35
+        - Micro-patterns: 16
+
+  Total features: 286
+    - Skeletal: 66
+    - Character: 35
+    - Micro: 16
+    - Other: 169
+
+========================================================================
+🔗 FEATURE INTERACTIONS
+========================================================================
+  Added 20 interaction features
+
+========================================================================
+📐 DOMAIN-INVARIANT FEATURES
+========================================================================
+  Added 5 domain-invariant features
+
+========================================================================
+📊 FEATURE ANALYSIS
+========================================================================
+
+  Top 10 features by discriminability (per type):
+
+  Skeletal:
+    skel_cyclomatic_per_func_div_skel_avg_func_size | AUC=0.646 | LangPred=0.752
+    skel_total_control                       | AUC=0.641 | LangPred=0.909
+    skel_num_if                              | AUC=0.636 | LangPred=0.853
+    skel_cyclomatic_approx                   | AUC=0.633 | LangPred=0.892
+    skel_if_else_ratio                       | AUC=0.631 | LangPred=0.857
+
+  Character:
+    char_space_mult2_ratio                   | AUC=0.720 | LangPred=0.745
+    char_space_seq_mean                      | AUC=0.710 | LangPred=0.777
+    char_space_mult4_ratio                   | AUC=0.709 | LangPred=0.735
+    char_bg_1                                | AUC=0.702 | LangPred=0.739
+    char_bg_0                                | AUC=0.700 | LangPred=0.777
+
+  Micro:
+    micro_spaced_ops_ratio                   | AUC=0.652 | LangPred=0.708
+    micro_blank_count                        | AUC=0.649 | LangPred=0.644
+    micro_blank_seq_max                      | AUC=0.625 | LangPred=0.608
+    micro_blank_seq_mean                     | AUC=0.619 | LangPred=0.599
+    micro_blank_ratio                        | AUC=0.617 | LangPred=0.533
+
+========================================================================
+🔍 OPTUNA OPTIMIZATION (700 trials)
+   Target: F1 >= 0.85
+========================================================================
+  0%|                                                                                                                                                                                                    | 0/700 [00:00<?, ?it/s]  🎯 NEW BEST Trial 0: F1=0.6667 (oof=0.9875, gap=0.3209) feats=141 (skel=43, char=9, micro=10)
+Best trial: 0. Best value: 0.666651:   0%|▍                                                                                                                                                    | 2/700 [01:41<9:54:53, 51.14s/it]  🎯 NEW BEST Trial 2: F1=0.7326 (oof=0.9800, gap=0.2473) feats=216 (skel=57, char=12, micro=11)
+Best trial: 2. Best value: 0.732604:   6%|████████▍                                                                                                                                           | 40/700 [33:22<6:32:41, 35.70s/it]  🎯 NEW BEST Trial 40: F1=0.7390 (oof=0.9812, gap=0.2422) feats=118 (skel=37, char=15, micro=5)
+Best trial: 40. Best value: 0.738976:  21%|██████████████████████████████▋                                                                                                                 | 149/700 [1:38:42<5:42:50, 37.33s/it]  🎯 NEW BEST Trial 149: F1=0.7467 (oof=0.9747, gap=0.2280) feats=225 (skel=60, char=16, micro=12)
+Best trial: 149. Best value: 0.746677:  21%|██████████████████████████████▋                                                                                                                | 150/700 [1:39:23<5:52:58, 38.51s/it]  🎯 NEW BEST Trial 150: F1=0.7470 (oof=0.9730, gap=0.2260) feats=222 (skel=59, char=16, micro=11)
+Best trial: 150. Best value: 0.746985:  22%|████████████████████████████████                                                                                                               | 157/700 [1:44:11<6:04:21, 40.26s/it]  🎯 NEW BEST Trial 157: F1=0.7478 (oof=0.9720, gap=0.2242) feats=218 (skel=57, char=14, micro=11)
+Best trial: 157. Best value: 0.747807:  24%|██████████████████████████████████                                                                                                             | 167/700 [1:50:42<5:49:04, 39.30s/it]  🎯 NEW BEST Trial 167: F1=0.7479 (oof=0.9708, gap=0.2228) feats=215 (skel=57, char=12, micro=11)
+Best trial: 167. Best value: 0.747925:  25%|███████████████████████████████████▌                                                                                                           | 174/700 [1:55:06<5:25:34, 37.14s/it]  🎯 NEW BEST Trial 174: F1=0.7486 (oof=0.9700, gap=0.2215) feats=220 (skel=57, char=15, micro=11)
+Best trial: 174. Best value: 0.748587:  30%|██████████████████████████████████████████▋                                                                                                    | 209/700 [2:13:57<4:33:55, 33.47s/it]  🎯 NEW BEST Trial 209: F1=0.7489 (oof=0.9738, gap=0.2249) feats=215 (skel=57, char=12, micro=11)
+Best trial: 209. Best value: 0.748946:  31%|████████████████████████████████████████████▏                                                                                                  | 216/700 [2:18:07<4:53:00, 36.32s/it]  🎯 NEW BEST Trial 216: F1=0.7502 (oof=0.9735, gap=0.2233) feats=214 (skel=57, char=12, micro=11)
+Best trial: 216. Best value: 0.750247:  33%|███████████████████████████████████████████████▍                                                                                               | 232/700 [2:27:50<4:59:32, 38.40s/it]  🎯 NEW BEST Trial 232: F1=0.7504 (oof=0.9737, gap=0.2233) feats=215 (skel=57, char=12, micro=11)
+Best trial: 232. Best value: 0.750422:  35%|█████████████████████████████████████████████████▋                                                                                             | 243/700 [2:34:11<4:29:23, 35.37s/it]  🎯 NEW BEST Trial 243: F1=0.7570 (oof=0.9740, gap=0.2170) feats=214 (skel=57, char=12, micro=11)
+Best trial: 243. Best value: 0.756998: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 700/700 [7:31:52<00:00, 38.73s/it]
+
+✅ Best: Trial 243
+   F1_test: 0.7570
+   F1_oof:  0.9740
+   Gap:     0.2170
+   Features: 214 (skel=57, char=12, micro=11)
+
+========================================================================
+🏋️ TRAINING FINAL MODELS
+========================================================================
+
+  [1. FULL CV MODELS]
+      OOF: F1=0.9740
+      TEST: F1=0.7570
+      GAP: 0.2170
+
+  [2. SINGLE MODEL]
+      F1=0.7464
+
+  [3. CALIBRATION]
+      F1=0.7468
+
+  [4. LABEL SHIFT]
+      F1=0.7570
+
+  [5. PERCENTILE STRATEGIES]
+      percentile_18: F1=0.7157
+      percentile_20: F1=0.7347
+      percentile_22: F1=0.7376
+      percentile_24: F1=0.7457
+      percentile_26: F1=0.7448
+      percentile_28: F1=0.7331
+      percentile_30: F1=0.7269
+
+  [6. LOLO MODELS]
+    [LOLO C++] F1=0.8558 thr=0.8718 ✓
+    [LOLO Java] F1=0.9017 thr=0.6010 ✓
+    [LOLO Python] F1=0.8177 thr=0.9555 ✓
+
+========================================================================
+📊 STRATEGY COMPARISON
+========================================================================
+    standard                 : F1=0.7570 ← BEST
+    label_shift              : F1=0.7570
+    calibrated               : F1=0.7468
+    single                   : F1=0.7464
+    percentile_24            : F1=0.7457
+    percentile_26            : F1=0.7448
+    percentile_22            : F1=0.7376
+    percentile_20            : F1=0.7347
+    percentile_28            : F1=0.7331
+    percentile_30            : F1=0.7269
+    percentile_18            : F1=0.7157
+
+========================================================================
+📊 PER-LANGUAGE ANALYSIS
+========================================================================
+
+  Language       | F1      | Precision | Recall | N    | Status
+  -----------------------------------------------------------------
+  C             | 0.6912  | 0.6781    | 0.7146 |   51 | UNSEEN 🆕
+  C#            | 0.7753  | 0.7598    | 0.8005 |  122 | UNSEEN 🆕
+  C++           | 0.7208  | 0.7208    | 0.7208 |   75 | SEEN
+  Go            | 0.6400  | 0.8929    | 0.6250 |   60 | UNSEEN 🆕
+  Java          | 0.7161  | 0.7071    | 0.7270 |  256 | SEEN
+  JavaScript    | 0.7683  | 0.7649    | 0.7774 |   85 | UNSEEN 🆕
+  PHP           | 0.5238  | 0.5299    | 0.5778 |   48 | UNSEEN 🆕
+  Python        | 0.8004  | 0.7904    | 0.8140 |  303 | SEEN
+
+========================================================================
+📊 FEATURE IMPORTANCE
+========================================================================
+
+  Top 20 features:
+       tab_space_mix_ratio_div_style_spacing_consistency | 0.1301
+       tab_space_mix_ratio_div_avg_line_length  | 0.1061
+    🦴 skel_control_density                     | 0.0536
+       tab_space_mix_ratio                      | 0.0532
+       tab_space_mix_ratio_gnorm                | 0.0498
+       tab_char_ratio                           | 0.0428
+       tab_char_ratio_gnorm                     | 0.0402
+       bracket_balance                          | 0.0266
+       tab_space_mix_ratio_x_style_spacing_consistency | 0.0226
+       tab_space_mix_ratio_x_avg_line_length    | 0.0220
+       ai_perfect_indent_multiples              | 0.0193
+    🦴 skel_total_control                       | 0.0186
+       punct_clustering_std                     | 0.0176
+    🔬 micro_blank_seq_max                      | 0.0169
+    🔬 micro_blank_ratio                        | 0.0140
+    🦴 skel_brace_balance                       | 0.0123
+    🔬 micro_blank_count                        | 0.0123
+    🔬 micro_blank_seq_mean                     | 0.0116
+       empty_line_ratio                         | 0.0116
+    🦴 skel_cyclomatic_approx                   | 0.0112
+
+========================================================================
+💾 SAVING
+========================================================================
+  ✅ Saved to model_v101
+
+========================================================================
+🏆 V101 SUMMARY
+========================================================================
+
+  📊 FEATURES:
+     Total:     214
+     Skeletal:  57
+     Character: 12
+     Micro:     11
+
+  📊 PERFORMANCE:
+     OOF F1:  0.9740
+     TEST F1: 0.7570
+     GAP:     0.2170
+
+  🎯 BEST: standard (F1=0.7570)
+
+  🔍 PER-LANGUAGE (UNSEEN):
+     PHP: F1=0.5238
+     Go: F1=0.6400
+     C: F1=0.6912
+     JavaScript: F1=0.7683
+     C#: F1=0.7753
+========================================================================
+PS C:\Users\jdvil\Documents\Python\NAACL\SEMEVAL_2026_Task_13\Task_A\Modelo_v3> max_completion_tokensmax_completion_tokens
